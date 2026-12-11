@@ -3,97 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>East Providence Research</title>
+<title>East Providence Digital Research Library</title>
 <style>
-body {
-  background: #e8edf2;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  color: #172d45;
-  margin: 20px;
-}
-.book {
-  perspective: 1500px;
-  max-width: 420px;
-  margin: 25px auto;
-}
-.page {
-  background: white;
-  height: 420px;
-  padding: 25px;
-  box-sizing: border-box;
-  box-shadow: 4px 6px 18px #0003;
-  border-radius: 3px 10px 10px 3px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  transform-origin: left center;
-  touch-action: pan-y;
-}
-.cover {
-  background: #172d45;
-  color: white;
-}
-.turn {
-  animation: flip .45s ease;
-}
-@keyframes flip {
-  from {transform: rotateY(-80deg);}
-  to {transform: rotateY(0deg);}
-}
-button {
-  background: #172d45;
-  color: white;
-  border: 0;
-  padding: 14px 22px;
-  border-radius: 8px;
-  margin: 8px;
-  font-size: 16px;
-}
-button:disabled {opacity: .35;}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f6;color:#172d45;font-family:Arial,sans-serif;text-align:center}
+header{background:#172d45;color:white;padding:30px 15px}
+main{max-width:900px;margin:auto;padding:20px}
+.library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cover{min-height:250px;padding:20px 12px;border-radius:4px 12px 12px 4px;color:white;display:flex;flex-direction:column;justify-content:center;box-shadow:4px 5px 12px #0003}
+.blue{background:#172d45}
+.green{background:#28594e}
+button{background:#172d45;color:white;border:0;border-radius:8px;padding:14px;margin:8px;font-size:16px}
+button:disabled{opacity:.4}
+#reader{max-width:420px;margin:30px auto}
+.page{background:white;min-height:350px;padding:30px 20px;display:flex;flex-direction:column;justify-content:center;box-shadow:4px 5px 15px #0003;transform-origin:left center;touch-action:pan-y}
+.turn{animation:flip .45s ease}
+@keyframes flip{from{transform:perspective(1500px) rotateY(-80deg)}to{transform:perspective(1500px) rotateY(0)}}
+footer{padding:25px;font-size:13px}
 </style>
 </head>
 <body>
-<h2>East Providence</h2>
-<p>Independent Community Research</p>
-<div class="book">
-  <div class="page cover" id="page"></div>
+<header><h1>East Providence</h1><h2>Digital Research Library</h2><p>Independent Community Research & Accountability</p></header>
+<main>
+<h2>Our Research Books</h2>
+<div class="library">
+<section><div class="cover blue"><h2>BOOK 1</h2><p>School Department Research & Accountability</p></div><p>Public edition pending review</p></section>
+<section><div class="cover green"><h2>BOOK 2</h2><p>Additional Research & Documentation</p></div><p>Coming soon</p></section>
 </div>
+<h2>Interactive Reading Preview</h2>
+<p>Try our free sample flipbook.</p>
+<button onclick="document.getElementById('reader').hidden=false;show();document.getElementById('reader').scrollIntoView({behavior:'smooth'})">Open sample book</button>
+<section id="reader" hidden>
+<div class="page" id="page"></div>
 <button id="prev" onclick="move(-1)">Previous</button>
 <button id="next" onclick="move(1)">Next</button>
 <p id="number"></p>
+<button onclick="document.getElementById('reader').hidden=true">Close book</button>
+</section>
+<h2>Future Reports & Updates</h2>
+<p>Additional research and reviewed public editions will be added here.</p>
+</main>
+<footer>Independent community research. Not an official district website.</footer>
 <script>
-const pages = [
-  "<h1>East Providence</h1><h2>Research & Accountability</h2><p>Interactive Test Edition</p>",
-  "<h2>Welcome</h2><p>This sample tests our online page-turning book.</p>",
-  "<h2>Community Research</h2><p>Transparency, documentation and public information.</p>",
-  "<h2>The End</h2><p>Thank you for testing our flipbook!</p>"
-];
-let current = 0;
-const page = document.getElementById("page");
-function show() {
-  page.innerHTML = pages[current];
-  page.className = "page" + (current === 0 ? " cover" : "");
-  void page.offsetWidth;
-  page.classList.add("turn");
-  document.getElementById("number").textContent =
-    (current + 1) + " / " + pages.length;
-  document.getElementById("prev").disabled = current === 0;
-  document.getElementById("next").disabled = current === pages.length - 1;
-}
-function move(n) {
-  current = Math.max(0, Math.min(pages.length - 1, current + n));
-  show();
-}
-let start = 0;
-page.addEventListener("touchstart", e => {
-  start = e.changedTouches[0].screenX;
-});
-page.addEventListener("touchend", e => {
-  let distance = e.changedTouches[0].screenX - start;
-  if (Math.abs(distance) > 40) move(distance < 0 ? 1 : -1);
-});
-show();
+const pages=["<h1>East Providence</h1><h2>Research & Accountability</h2><p>Interactive Test Edition</p>","<h2>Welcome</h2><p>Explore our digital research library.</p>","<h2>Community Research</h2><p>Transparency, documentation and public information.</p>","<h2>The End</h2><p>Thank you for testing our flipbook!</p>"];
+let current=0,start=0;
+const page=document.getElementById("page");
+function show(){page.innerHTML=pages[current];page.className="page";void page.offsetWidth;page.classList.add("turn");document.getElementById("number").textContent=(current+1)+" / "+pages.length;document.getElementById("prev").disabled=current===0;document.getElementById("next").disabled=current===pages.length-1;}
+function move(n){current=Math.max(0,Math.min(pages.length-1,current+n));show();}
+page.addEventListener("touchstart",e=>{start=e.changedTouches[0].screenX});
+page.addEventListener("touchend",e=>{let d=e.changedTouches[0].screenX-start;if(Math.abs(d)>40)move(d<0?1:-1)});
 </script>
 </body>
 </html>
